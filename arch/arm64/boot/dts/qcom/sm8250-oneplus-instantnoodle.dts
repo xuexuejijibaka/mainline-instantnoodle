@@ -2218,3 +2218,17 @@
 &usb_1_qmpphy_out {
 	remote-endpoint = <&pm8150b_typec_ss_in>;
 };
+
+&i2c5 {
+	status = "okay";
+
+	charger@66 {
+		compatible = "ti,bq25980";
+		reg = <0x66>;
+
+		interrupt-parent = <&tlmm>;
+		interrupts = <15 IRQ_TYPE_EDGE_FALLING>;
+
+		monitored-battery = <&battery>;
+	};
+};
